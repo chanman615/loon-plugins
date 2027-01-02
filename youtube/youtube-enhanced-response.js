@@ -7,7 +7,7 @@
     if (!__env || typeof __env !== "object") return;
     var __arg = {};
     try { __arg = JSON.parse(typeof $argument === "string" ? $argument : "{}") || {}; } catch (e) { __arg = {}; }
-    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","captionAutoShow","lyricLang","enableLog"].forEach(function (k) {
+    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","blockCommunity","jumpAhead","onTheGo","homeFeedPatch","captionLang","captionAutoShow","lyricLang","enableLog"].forEach(function (k) {
       if (__env[k] !== undefined && __env[k] !== "") {
         __arg[k] = __env[k] === "true" ? true : __env[k] === "false" ? false : __env[k];
       }
@@ -2167,6 +2167,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
   const STORE_CARD = textEncoder.encode("shopping_item_card_list.eml");
   const STORE_TAB = textEncoder.encode("store");
   const LIVE_BADGE = textEncoder.encode("youtube_outline_experimental/live_24pt");
+  const COMMUNITY_MARKERS = ["backstage_post", "community_post", "community-post", "post_card", "posts_shelf", "community_shelf"].map((m) => textEncoder.encode(m));
   const IMMERSIVE_LIVE = textEncoder.encode("immersive_live");
   const PREMIUM_BROWSE_ID = textEncoder.encode("SPunlimited");
   function containsMarker(bytes, marker = AD_TRACKING) {
@@ -2236,10 +2237,10 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
       return false;
     }
   }
-  function isBlockedObject(object, blockGames, blockVerticalLive, blockStore) {
+  function isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockCommunity) {
     const layout = object.layoutRender?.eml?.split("|")[0];
     if (
-      (layout && (AD_LAYOUT.test(layout) || (blockStore && SHOPPING_LAYOUT.test(layout)))) ||
+      (layout && (AD_LAYOUT.test(layout) || (blockStore && SHOPPING_LAYOUT.test(layout)) || (blockCommunity && /backstage|community[_-]?post|post[_-]?card/.test(layout)))) ||
       (blockStore && object.shoppingShelf) ||
       object.sponsoredVideo ||
       object.sponsoredDisplay ||
@@ -2254,13 +2255,14 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
           (blockStore && field.no === 400157044) ||
           field.no === 455507059 ||
           (blockVerticalLive && field.no === 519005951 && containsMarker(field.data, LIVE_BADGE)) ||
+          (blockCommunity && COMMUNITY_MARKERS.some((marker) => containsMarker(field.data, marker))) ||
           (field.no === 312131490 &&
             ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD))))),
     );
   }
   function transformContent(
     message,
-    { blockGames = true, blockVerticalLive = false, jumpAhead = false, blockStore = true, blockAi = true, onTheGo = false } = {},
+    { blockGames = true, blockVerticalLive = false, jumpAhead = false, blockStore = true, blockAi = true, onTheGo = false, blockCommunity = false } = {},
   ) {
     let changed = transformMenus(message);
     if (onTheGo)
@@ -2294,7 +2296,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
       // Local and descendant blocking facts describe the pre-edit tree.
       let blocked =
         classify &&
-        (isBlockedObject(object, blockGames, blockVerticalLive, blockStore) || (blockAi && isAiOnlyCarousel(object)));
+        (isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockCommunity) || (blockAi && isAiOnlyCarousel(object)));
       const layout = object.renderInfo?.layoutRender?.eml?.split("|")[0];
       let empty = !!layout && (AD_LAYOUT.test(layout) || (blockStore && SHOPPING_LAYOUT.test(layout)));
       if (classify && (blocked || empty)) return BLOCKED;

@@ -5,7 +5,7 @@
 #!openUrl = https://apps.apple.com/app/id544007664
 #!icon = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-29
+#!date = 2027-01-02
 #!tag = 去廣告,YouTube
 #!type = normal
 
@@ -17,6 +17,7 @@ blockShorts = switch,false,tag=隱藏短片按鈕,desc=隱藏 YouTube Shorts 按
 blockStore = switch,false,tag=隱藏商品櫥窗,desc=隱藏影片下方及頻道頁商品推廣
 blockUpload = switch,false,tag=隱藏上傳按鈕,desc=隱藏 YouTube 上傳按鈕
 blockVerticalLive = switch,false,tag=隱藏豎屏直播,desc=隱藏主頁豎屏直播
+blockCommunity = switch,false,tag=隱藏社群,desc=隱藏訂閱內容同首頁嘅社群貼文，預設關
 homeFeedPatch = switch,true,tag=首頁信息流補強,desc=額外清理首頁 Sponsored 廣告
 captionAutoShow = switch,true,tag=字幕自動顯示,desc=播放時自動顯示字幕，預設開啟
 captionLang = select,"zh-Hant","off","yue","zh-Hans","en","ja","ko",tag=字幕翻譯語言,desc=預設繁體中文，yue 為粵語
@@ -35,11 +36,11 @@ AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,QUIC)),REJECT
 request if ${url} ~= /^https?:\/\/(?:s\.youtube\.com\/api\/stats\/ads|www\.youtube\.com\/(?:pagead|pcs)\/)/ then reject(404)
 
 [Script]
-request if ${url} ~= /^https?:\/\/(?:(?:youtubei\.googleapis\.com\/youtubei\/v1\/(?:player\/ad_break|log_event))|(?:[A-Za-z0-9_-]+\.googlevideo\.com\/(?:initplayback|videoplayback)))(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-request.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${homeFeedPatch}, ${captionLang}, ${captionAutoShow}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=15, tag="YouTube 請求"
+request if ${url} ~= /^https?:\/\/(?:(?:youtubei\.googleapis\.com\/youtubei\/v1\/(?:player\/ad_break|log_event))|(?:[A-Za-z0-9_-]+\.googlevideo\.com\/(?:initplayback|videoplayback)))(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-request.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${blockCommunity}, ${homeFeedPatch}, ${captionLang}, ${captionAutoShow}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=15, tag="YouTube 請求"
 request if ${url} ~= /^https?:\/\/(?:youtubei\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-region.js", {${playbackRegion}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube 播放請求地區"
-response if ${url} ~= /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-response.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${homeFeedPatch}, ${captionLang}, ${captionAutoShow}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube 響應"
-response if ${url} ~= /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:config|log_event)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-key.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${homeFeedPatch}, ${captionLang}, ${captionAutoShow}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube Key"
-response if ${url} ~= /^https?:\/\/[A-Za-z0-9_-]+\.googlevideo\.com\/initplayback(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-ump.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${homeFeedPatch}, ${captionLang}, ${captionAutoShow}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube UMP"
+response if ${url} ~= /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-response.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${blockCommunity}, ${homeFeedPatch}, ${captionLang}, ${captionAutoShow}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube 響應"
+response if ${url} ~= /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:config|log_event)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-key.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${blockCommunity}, ${homeFeedPatch}, ${captionLang}, ${captionAutoShow}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube Key"
+response if ${url} ~= /^https?:\/\/[A-Za-z0-9_-]+\.googlevideo\.com\/initplayback(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-ump.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${blockCommunity}, ${homeFeedPatch}, ${captionLang}, ${captionAutoShow}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube UMP"
 response if ${url} ~= /^https?:\/\/(?:www\.|m\.|music\.)?youtube\.com\/api\/timedtext(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-timedtext.js", {${captionLang}, ${captionAutoShow}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=20, tag="YouTube 字幕翻譯"
 
 [Mitm]

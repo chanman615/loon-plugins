@@ -23,6 +23,7 @@ compat_arguments:
   blockStore: 'false'
   blockUpload: 'false'
   blockVerticalLive: 'false'
+  blockCommunity: 'false'
   homeFeedPatch: 'true'
   captionLang: zh-Hant
   captionAutoShow: 'true'
@@ -44,6 +45,8 @@ compat_arguments_desc: '參數同模組設定頁嘅開關一致，喺設定頁�
   隱藏上傳按鈕（blockUpload）：隱藏 YouTube 上傳按鈕，預設關
 
   隱藏豎屏直播（blockVerticalLive）：隱藏主頁豎屏直播，預設關
+
+  隱藏社群（blockCommunity）：隱藏訂閱內容同首頁嘅社群貼文，預設關
 
   首頁信息流補強（homeFeedPatch）：額外清理首頁 Sponsored 廣告、空殼與分隔線；如遇誤刪可關閉，預設開
 
@@ -102,6 +105,13 @@ env_schema:
   blockVerticalLive:
     name: 隱藏豎屏直播
     description: 隱藏主頁豎屏直播
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  blockCommunity:
+    name: 隱藏社群
+    description: 隱藏訂閱內容同首頁嘅社群貼文
     default_value: "false"
     options:
       - "true"
@@ -180,7 +190,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"blockCommunity":{{{blockCommunity}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 - http_request:
     name: YouTube.Egern.region
@@ -202,7 +212,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"blockCommunity":{{{blockCommunity}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 - http_response:
     name: YouTube.Egern.key
@@ -213,7 +223,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"blockCommunity":{{{blockCommunity}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 - http_response:
     name: YouTube.Egern.ump
@@ -224,7 +234,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"blockCommunity":{{{blockCommunity}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 - http_response:
     name: YouTube.Egern.timedtext
