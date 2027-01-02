@@ -2167,7 +2167,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
   const STORE_CARD = textEncoder.encode("shopping_item_card_list.eml");
   const STORE_TAB = textEncoder.encode("store");
   const LIVE_BADGE = textEncoder.encode("youtube_outline_experimental/live_24pt");
-  const COMMUNITY_MARKERS = ["backstage_post", "community_post", "community-post", "post_card", "posts_shelf", "community_shelf"].map((m) => textEncoder.encode(m));
+  const COMMUNITY_MARKERS = ["backstage", "community_post", "community-post", "creator_post", "channel_post", "post_card", "posts_shelf", "community_shelf", "community_tab", "/post/", "\u7684\u793e\u7fa4", "Community posts"].map((m) => textEncoder.encode(m));
   const IMMERSIVE_LIVE = textEncoder.encode("immersive_live");
   const PREMIUM_BROWSE_ID = textEncoder.encode("SPunlimited");
   function containsMarker(bytes, marker = AD_TRACKING) {
@@ -2237,6 +2237,13 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
       return false;
     }
   }
+  function isCommunityObject(object) {
+    const layout = object.layoutRender?.eml?.split("|")[0] || object.renderInfo?.layoutRender?.eml?.split("|")[0];
+    if (layout && /backstage|community|creator[_-]?post|channel[_-]?post|post[_-]?card/.test(layout)) return true;
+    return unknownFields(object).some(
+      (field) => field.wire === 2 && COMMUNITY_MARKERS.some((marker) => containsMarker(field.data, marker)),
+    );
+  }
   function isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockCommunity) {
     const layout = object.layoutRender?.eml?.split("|")[0];
     if (
@@ -2262,7 +2269,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
   }
   function transformContent(
     message,
-    { blockGames = true, blockVerticalLive = false, jumpAhead = false, blockStore = true, blockAi = true, onTheGo = false, blockCommunity = false } = {},
+    { blockGames = true, blockVerticalLive = false, jumpAhead = false, blockStore = true, blockAi = true, onTheGo = false, blockCommunity = true } = {},
   ) {
     let changed = transformMenus(message);
     if (onTheGo)
@@ -2272,7 +2279,8 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
         console.log("YouTube On-the-go: " + error);
       }
     const BLOCKED = 1,
-      EMPTY = 2;
+      EMPTY = 2,
+      COMMUNITY = 4;
     const filtered = new Set(["richItemContents", "overlays"]);
     const pruned = new Set(["richItemContents", "contents", "sectionListSupportedRenderers", "overlayCollections"]);
     const wrappers = new Set([
@@ -2290,16 +2298,17 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
       if (!object || typeof object !== "object" || ArrayBuffer.isView(object)) return 0;
       if (Array.isArray(object)) {
         let flags = 0;
-        for (const child of object) flags |= visit(child, classify) & BLOCKED;
+        for (const child of object) flags |= visit(child, classify) & (BLOCKED | COMMUNITY);
         return flags;
       }
       // Local and descendant blocking facts describe the pre-edit tree.
       let blocked =
         classify &&
         (isBlockedObject(object, blockGames, blockVerticalLive, blockStore, blockCommunity) || (blockAi && isAiOnlyCarousel(object)));
+      let community = blockCommunity && isCommunityObject(object);
       const layout = object.renderInfo?.layoutRender?.eml?.split("|")[0];
       let empty = !!layout && (AD_LAYOUT.test(layout) || (blockStore && SHOPPING_LAYOUT.test(layout)));
-      if (classify && (blocked || empty)) return BLOCKED;
+      if (classify && (blocked || empty || community)) return BLOCKED | (community ? COMMUNITY : 0);
       if (blockAi) changed = removeAi(object) || changed;
       const state = object[wireState];
       for (const name of Object.keys(object)) {
@@ -2319,8 +2328,9 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
         if (!child || typeof child !== "object" || ArrayBuffer.isView(child)) continue;
         if (!Array.isArray(child)) {
           const flags = visit(child, classify);
-          if (classify && flags & BLOCKED) return BLOCKED;
+          if (classify && flags & BLOCKED) return BLOCKED | (flags & COMMUNITY);
           blocked = !!(flags & BLOCKED) || blocked;
+          community = !!(flags & COMMUNITY) || community;
           if (flags & EMPTY && wrappers.has(name)) empty = true;
           continue;
         }
@@ -2337,10 +2347,15 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
             (filterAttachments && item.products?.length) ||
             (filterPromoted && containsMarker(item));
           const flags = direct && !classify ? 0 : visit(item, classify || filterItems);
-          if (classify && flags & BLOCKED) return BLOCKED;
+          if (classify && flags & BLOCKED) return BLOCKED | (flags & COMMUNITY);
           // Aggregate before deletion: an outer candidate still contains its original ad.
           blocked = !!(flags & BLOCKED) || blocked;
-          const remove = direct || (filterItems && flags & BLOCKED) || (pruneItems && flags & EMPTY);
+          community = !!(flags & COMMUNITY) || community;
+          const remove =
+            direct ||
+            (filterItems && flags & BLOCKED) ||
+            (pruneItems && flags & EMPTY) ||
+            (pruneItems && flags & COMMUNITY && !filterItems);
           if (remove) keep ??= child.slice(0, index);
           else if (keep) keep.push(item);
         }
@@ -2353,7 +2368,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
           changed = removeField(object, "attachmentStateKey") || changed;
       }
       if (jumpAhead && object.smartSkipButton) changed = unlockJumpAhead(object.smartSkipButton) || changed;
-      return (blocked ? BLOCKED : 0) | (empty ? EMPTY : 0);
+      return (blocked ? BLOCKED : 0) | (empty ? EMPTY : 0) | (community ? COMMUNITY : 0);
     }
     visit(message);
     return changed;

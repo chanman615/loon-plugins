@@ -23,7 +23,7 @@ compat_arguments:
   blockStore: 'false'
   blockUpload: 'false'
   blockVerticalLive: 'false'
-  blockCommunity: 'false'
+  blockCommunity: 'true'
   homeFeedPatch: 'true'
   captionLang: zh-Hant
   captionAutoShow: 'true'
@@ -46,7 +46,7 @@ compat_arguments_desc: '參數同模組設定頁嘅開關一致，喺設定頁�
 
   隱藏豎屏直播（blockVerticalLive）：隱藏主頁豎屏直播，預設關
 
-  隱藏社群（blockCommunity）：隱藏訂閱內容同首頁嘅社群貼文，預設關
+  隱藏社群（blockCommunity）：隱藏訂閱內容同首頁嘅社群貼文，預設開
 
   首頁信息流補強（homeFeedPatch）：額外清理首頁 Sponsored 廣告、空殼與分隔線；如遇誤刪可關閉，預設開
 
@@ -112,7 +112,7 @@ env_schema:
   blockCommunity:
     name: 隱藏社群
     description: 隱藏訂閱內容同首頁嘅社群貼文
-    default_value: "false"
+    default_value: "true"
     options:
       - "true"
       - "false"

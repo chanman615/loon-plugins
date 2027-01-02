@@ -17,7 +17,7 @@ blockShorts = switch,false,tag=隱藏短片按鈕,desc=隱藏 YouTube Shorts 按
 blockStore = switch,false,tag=隱藏商品櫥窗,desc=隱藏影片下方及頻道頁商品推廣
 blockUpload = switch,false,tag=隱藏上傳按鈕,desc=隱藏 YouTube 上傳按鈕
 blockVerticalLive = switch,false,tag=隱藏豎屏直播,desc=隱藏主頁豎屏直播
-blockCommunity = switch,false,tag=隱藏社群,desc=隱藏訂閱內容同首頁嘅社群貼文，預設關
+blockCommunity = switch,true,tag=隱藏社群,desc=隱藏訂閱內容同首頁嘅社群貼文，預設開
 homeFeedPatch = switch,true,tag=首頁信息流補強,desc=額外清理首頁 Sponsored 廣告
 captionAutoShow = switch,true,tag=字幕自動顯示,desc=播放時自動顯示字幕，預設開啟
 captionLang = select,"zh-Hant","off","yue","zh-Hans","en","ja","ko",tag=字幕翻譯語言,desc=預設繁體中文，yue 為粵語
