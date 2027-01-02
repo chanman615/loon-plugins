@@ -184,69 +184,69 @@ scriptings:
 - http_request:
     name: YouTube.Egern.request
     match: ^https?://(?:(?:youtubei\.googleapis\.com/youtubei/v1/(?:player/ad_break|log_event))|(?:[A-Za-z0-9_-]+\.googlevideo\.com/(?:initplayback|videoplayback)))(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-request.js
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-request.js?v=20270102
     timeout: 15
     body_required: true
     binary_body: true
     max_size: 10485760
     arguments:
       _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"blockCommunity":{{{blockCommunity}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
-    update_interval: 2592000
+    update_interval: 86400
 - http_request:
     name: YouTube.Egern.region
     match: ^https?://(?:youtubei\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-region.js
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-region.js?v=20270102
     timeout: 10
     body_required: true
     binary_body: true
     max_size: 10485760
     arguments:
       _compat.$argument: '{"playbackRegion":"{{{playbackRegion}}}","enableLog":{{{enableLog}}}}'
-    update_interval: 2592000
+    update_interval: 86400
 - http_response:
     name: YouTube.Egern.response
     match: ^https?://youtubei\.googleapis\.com/youtubei/v1/(?:navigation/resolve_url|browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch)(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-response.js
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-response.js?v=20270102
     timeout: 10
     body_required: true
     binary_body: true
     max_size: 10485760
     arguments:
       _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"blockCommunity":{{{blockCommunity}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
-    update_interval: 2592000
+    update_interval: 86400
 - http_response:
     name: YouTube.Egern.key
     match: ^https?://youtubei\.googleapis\.com/youtubei/v1/(?:config|log_event)(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-key.js
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-key.js?v=20270102
     timeout: 10
     body_required: true
     binary_body: true
     max_size: 10485760
     arguments:
       _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"blockCommunity":{{{blockCommunity}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
-    update_interval: 2592000
+    update_interval: 86400
 - http_response:
     name: YouTube.Egern.ump
     match: ^https?://[A-Za-z0-9_-]+\.googlevideo\.com/initplayback(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-ump.js
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-ump.js?v=20270102
     timeout: 10
     body_required: true
     binary_body: true
     max_size: 10485760
     arguments:
       _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"blockCommunity":{{{blockCommunity}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
-    update_interval: 2592000
+    update_interval: 86400
 - http_response:
     name: YouTube.Egern.timedtext
     match: ^https?://(?:www\.|m\.|music\.)?youtube\.com/api/timedtext(?:\?.*)?$
-    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-timedtext.js
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-timedtext.js?v=20270102
     timeout: 10
     body_required: true
     binary_body: true
     max_size: 10485760
     arguments:
       _compat.$argument: '{"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"enableLog":{{{enableLog}}}}'
-    update_interval: 2592000
+    update_interval: 86400
 mitm:
   hostnames:
   - rr*.googlevideo.com
