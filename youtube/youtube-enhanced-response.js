@@ -402,11 +402,6 @@ function __stashTrAudioTrack(message, chosen) {
     output = __stashTrAppendVarint(output, 2, chosen) || output;
   }
   output = __stashTrSetVarint(output, 3, chosen) || output;
-  output = __stashTrSetVarint(output, 4, chosen) || output; /* forcedCaptionTrackIndex */
-  /* visibility=ON, hasDefaultTrack=true, captionsInitialState=ON_RECOMMENDED:
-     without these the player keeps captions off until CC is tapped. */
-  output = __stashTrSetVarint(output, 5, 2) || output;
-  output = __stashTrSetVarint(output, 6, 1) || output;
   output = __stashTrSetVarint(output, 11, 3) || output;
   return output;
 }
@@ -1003,7 +998,7 @@ function __stashTrNormalizeLanguage(value) {
 }
 
 function __stashTrAutoShowCaptions(bytes, language, depth) {
-  if (depth > 20) return { bytes: bytes, changed: false };
+  if (depth > 12) return { bytes: bytes, changed: false };
   var fields = __stashTrParse(bytes, 0, bytes.length);
   if (!fields) return { bytes: bytes, changed: false };
   var changed = false;
