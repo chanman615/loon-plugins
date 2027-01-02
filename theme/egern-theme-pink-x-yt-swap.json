@@ -1,0 +1,65 @@
+{
+  "colors": {
+    "accent": {
+      "dark": "#F595CC",
+      "light": "#EB6CA4"
+    },
+    "background": {
+      "dark": "#000000",
+      "light": "#FFFFFF"
+    },
+    "blue": {
+      "dark": "#F595CC",
+      "light": "#EB6CA4"
+    },
+    "cyan": {
+      "dark": "#B388FF",
+      "light": "#9B5DE5"
+    },
+    "green": {
+      "dark": "#6F7CFF",
+      "light": "#5A67F2"
+    },
+    "groupedBackground": {
+      "dark": "#000000",
+      "light": "#F2F2F7"
+    },
+    "indigo": {
+      "dark": "#F595CC",
+      "light": "#EB6CA4"
+    },
+    "orange": {
+      "dark": "#45C2C9",
+      "light": "#2FB0B7"
+    },
+    "purple": {
+      "dark": "#A0B991",
+      "light": "#91AFAA"
+    },
+    "red": {
+      "dark": "#FF5C5C",
+      "light": "#E64545"
+    },
+    "secondaryGroupedBackground": {
+      "dark": "#1C1C1E",
+      "light": "#FFFFFF"
+    },
+    "tabBarBackground": {
+      "dark": null,
+      "light": null
+    },
+    "teal": {
+      "dark": "#D6339E",
+      "light": "#9E1273"
+    },
+    "tertiaryGroupedBackground": {
+      "dark": "#2C2C2E",
+      "light": "#F2F2F7"
+    },
+    "yellow": {
+      "dark": "#FFD166",
+      "light": "#E6B84F"
+    }
+  },
+  "name": "粉-x-yt對調"
+}
